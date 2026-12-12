@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title class="marca">iClima</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form class="coluna" (ngSubmit)="cadastrar()">
+    <h1>Cadastro</h1>
+    <p>Conta de demonstração: os dados ficam só neste aparelho. Use uma senha que você não usa em outro lugar.</p>
+
+    <ion-input name="usuario" label="Usuário" labelPlacement="stacked" fill="outline" autocomplete="username"
+      [(ngModel)]="dados.usuario"></ion-input>
+    <ion-input name="email" type="email" label="E-mail" labelPlacement="stacked" fill="outline" autocomplete="email"
+      [(ngModel)]="dados.email"></ion-input>
+    <ion-input name="celular" type="tel" label="Celular (opcional)" labelPlacement="stacked" fill="outline"
+      autocomplete="tel" [(ngModel)]="dados.celular"></ion-input>
+    <ion-input name="senha" type="password" label="Senha (mínimo de 8 caracteres)" labelPlacement="stacked"
+      fill="outline" autocomplete="new-password" [(ngModel)]="dados.senha"></ion-input>
+    <ion-input name="confirmacao" type="password" label="Confirmar senha" labelPlacement="stacked" fill="outline"
+      autocomplete="new-password" [(ngModel)]="dados.confirmacao"></ion-input>
+
+    <p class="aviso" role="alert" *ngIf="erro">{{ erro }}</p>
+    <ion-button type="submit" expand="block" color="tertiary" [disabled]="ocupado">Cadastrar</ion-button>
+  </form>
+</ion-content>
+
+<ion-footer><app-rodape></app-rodape></ion-footer>

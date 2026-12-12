@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title class="marca">iClima</ion-title>
+    <ion-buttons slot="end" *ngIf="usuario">
+      <ion-button (click)="sair()">Sair</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="coluna">
+    <h1>Previsões</h1>
+    <p *ngIf="usuario">Olá, {{ usuario }}. A última cidade que você abrir fica guardada.</p>
+
+    <div class="modos">
+      <ion-button color="tertiary" [fill]="modo === 'atual' ? 'solid' : 'outline'" (click)="usarLocalizacao()">
+        <ion-icon slot="start" name="location-outline" aria-hidden="true"></ion-icon>
+        Atual
+      </ion-button>
+      <ion-button color="tertiary" [fill]="modo === 'personalizada' ? 'solid' : 'outline'" (click)="usarCidade()">
+        <ion-icon slot="start" name="earth-outline" aria-hidden="true"></ion-icon>
+        Personalizada
+      </ion-button>
+    </div>
+
+    <form *ngIf="modo === 'personalizada'" (ngSubmit)="buscar()">
+      <ion-input name="cidade" label="Cidade" labelPlacement="stacked" fill="outline" placeholder="Rio de Janeiro"
+        enterkeyhint="search" [(ngModel)]="cidade"></ion-input>
+      <ion-button type="submit" color="tertiary">Buscar</ion-button>
+    </form>
+
+    <p class="aviso" role="alert" *ngIf="erro">{{ erro }}</p>
+    <p class="carregando" role="status" *ngIf="carregando">
+      <ion-spinner aria-hidden="true"></ion-spinner> Buscando...
+    </p>
+
+    <ng-container *ngIf="resultados.length">
+      <h2>Qual delas?</h2>
+      <ion-list>
+        <ion-item button *ngFor="let r of resultados" (click)="escolher(r)">
+          <ion-label>
+            {{ r.nome }}
+            <p>{{ r.regiao }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+
+    <ng-container *ngIf="previsao && lugar && !resultados.length && !carregando">
+      <section class="agora" aria-labelledby="lugar">
+        <h2 id="lugar">{{ lugar.nome }}</h2>
+        <p *ngIf="lugar.regiao">{{ lugar.regiao }}</p>
+        <div class="temperatura">
+          <ion-icon [name]="previsao.icone" aria-hidden="true"></ion-icon>
+          <strong>{{ previsao.temperatura | number: '1.0-0' }}°C</strong>
+        </div>
+        <p class="descricao">{{ previsao.descricao }}</p>
+        <dl>
+          <div><dt>Sensação</dt><dd>{{ previsao.sensacao | number: '1.0-0' }}°C</dd></div>
+          <div><dt>Umidade</dt><dd>{{ previsao.umidade }}%</dd></div>
+          <div><dt>Vento</dt><dd>{{ previsao.vento | number: '1.0-0' }} km/h</dd></div>
+        </dl>
+      </section>
+
+      <h2>Próximos dias</h2>
+      <ion-list>
+        <ion-item *ngFor="let dia of previsao.dias; let i = index">
+          <ion-icon slot="start" [name]="dia.icone" aria-hidden="true"></ion-icon>
+          <ion-label>
+            {{ nomeDoDia(dia.data, i) }}
+            <p>{{ dia.descricao }}<ng-container *ngIf="dia.chanceChuva !== null">, {{ dia.chanceChuva }}% de chance de chuva</ng-container></p>
+          </ion-label>
+          <span slot="end" class="faixa">
+            <span class="escondido">mínima</span> {{ dia.minima | number: '1.0-0' }}°
+            <span class="escondido">máxima</span> <b>{{ dia.maxima | number: '1.0-0' }}°</b>
+          </span>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+
+    <p class="fonte">Dados do tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+  </div>
+</ion-content>
+
+<ion-footer><app-rodape></app-rodape></ion-footer>

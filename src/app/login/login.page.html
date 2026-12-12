@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title class="marca">iClima</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form class="coluna" (ngSubmit)="entrar()">
+    <h1>Login</h1>
+    <p>Entre para o iClima guardar a última cidade que você abriu.</p>
+
+    <ion-input name="usuario" label="Usuário" labelPlacement="stacked" fill="outline" autocomplete="username"
+      [(ngModel)]="usuario"></ion-input>
+    <ion-input name="senha" type="password" label="Senha" labelPlacement="stacked" fill="outline"
+      autocomplete="current-password" [(ngModel)]="senha"></ion-input>
+
+    <p class="aviso" role="alert" *ngIf="erro">{{ erro }}</p>
+    <ion-button type="submit" expand="block" color="tertiary" [disabled]="ocupado">Entrar</ion-button>
+    <p>Ainda não tem conta? <a routerLink="/cadastro">Cadastre-se</a></p>
+  </form>
+</ion-content>
+
+<ion-footer><app-rodape></app-rodape></ion-footer>
